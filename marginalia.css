@@ -1,0 +1,136 @@
+:root {
+  --marginalia-animation-duration: 200ms;
+  --marginalia-animation-timing: ease-in-out;
+  --marginalia-bg-color: white;
+  --marginalia-border-color: #e5e7eb;
+  --marginalia-text-color: #1f2937;
+  --marginalia-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --marginalia-border-radius: 6px;
+  --marginalia-padding: 12px;
+  --marginalia-max-width: 280px;
+  --marginalia-z-index: 1000;
+}
+
+.marginalia-anchor {
+  display: inline;
+  position: relative;
+}
+
+.marginalia-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  margin: 0 2px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: currentColor;
+  cursor: pointer;
+  border-radius: var(--marginalia-border-radius);
+  transition: all 150ms ease-in-out;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.marginalia-button:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  border-color: var(--marginalia-border-color);
+}
+
+.marginalia-button:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.marginalia-button[aria-expanded='true'] {
+  background-color: rgba(0, 0, 0, 0.05);
+  border-color: var(--marginalia-border-color);
+}
+
+.marginalia-popup {
+  position: fixed;
+  display: block;
+  background-color: var(--marginalia-bg-color);
+  color: var(--marginalia-text-color);
+  border: 1px solid var(--marginalia-border-color);
+  border-radius: var(--marginalia-border-radius);
+  padding: var(--marginalia-padding);
+  max-width: var(--marginalia-max-width);
+  box-shadow: var(--marginalia-shadow);
+  z-index: var(--marginalia-z-index);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity var(--marginalia-animation-duration) var(--marginalia-animation-timing),
+              transform var(--marginalia-animation-duration) var(--marginalia-animation-timing);
+  pointer-events: none;
+}
+
+.marginalia-popup.open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --marginalia-bg-color: #1f2937;
+    --marginalia-text-color: #f3f4f6;
+    --marginalia-border-color: #374151;
+    --marginalia-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  }
+
+  .marginalia-button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .marginalia-button[aria-expanded='true'] {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marginalia-button,
+  .marginalia-popup {
+    transition: none;
+  }
+
+  .marginalia-popup {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Demo page styles */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.6;
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+h1 {
+  margin-bottom: 30px;
+}
+
+.demo-section {
+  margin-bottom: 40px;
+}
+
+.demo-section h2 {
+  font-size: 1.25rem;
+  margin-bottom: 15px;
+}
+
+.demo-text {
+  background-color: #f9fafb;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.demo-text p {
+  margin: 0;
+}

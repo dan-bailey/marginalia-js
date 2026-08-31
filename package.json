@@ -1,0 +1,22 @@
+{
+  "name": "marginalia-js",
+  "version": "0.1.0",
+  "description": "A lightweight, client-side library for displaying footnotes with smart positioning and animations",
+  "scripts": {
+    "dev": "vite"
+  },
+  "keywords": [
+    "footnotes",
+    "marginalia",
+    "popover",
+    "positioning",
+    "animation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@floating-ui/dom": "^1.6.3",
+    "playwright": "^1.62.1",
+    "vite": "^5.0.8"
+  }
+}

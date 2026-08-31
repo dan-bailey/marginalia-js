@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <title>Marginalia JS - Demo</title>
+    <link rel="stylesheet" href="marginalia.css" />
+  </head>
+  <body>
+    <h1>Marginalia JS - Demo</h1>
+    
+    <div class="demo-section">
+      <h2>Example 1: Simple Footnote</h2>
+      <div class="demo-text">
+        <p>
+          This is a sentence with a footnote.
+          <span class="marginalia-anchor">
+            <button class="marginalia-button" aria-label="Show footnote">
+              <i class="fa-solid fa-ellipsis"></i>
+            </button>
+            <span class="marginalia-popup">
+              This is the footnote content. It can contain any HTML you want.
+            </span>
+          </span>
+          And this is the rest of the sentence.
+        </p>
+      </div>
+    </div>
+
+    <div class="demo-section">
+      <h2>Example 2: Multiple Footnotes</h2>
+      <div class="demo-text">
+        <p>
+          This paragraph has multiple footnotes.
+          <span class="marginalia-anchor">
+            <button class="marginalia-button" aria-label="Show footnote 1">
+              <i class="fa-solid fa-ellipsis"></i>
+            </button>
+            <span class="marginalia-popup">
+              <strong>Footnote 1:</strong> First footnote content here.
+            </span>
+          </span>
+          Some more text here, and then another footnote.
+          <span class="marginalia-anchor">
+            <button class="marginalia-button" aria-label="Show footnote 2">
+              <i class="fa-solid fa-ellipsis"></i>
+            </button>
+            <span class="marginalia-popup">
+              <strong>Footnote 2:</strong> Second footnote with additional details and context.
+            </span>
+          </span> And things continue below to allow for more content to continue
+        </p>
+      </div>
+    </div>
+
+    <script type="module" src="marginalia.js"></script>
+  </body>
+</html>
